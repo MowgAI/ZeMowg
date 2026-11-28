@@ -19,6 +19,10 @@ Le dessin de Vac et ses déclinaisons appartiennent à leur auteur ; les photos 
 - `vac-blanc.webp`, `vac-bleu.webp`, `vac-jaune.webp` : les autres déclinaisons de Vac.
 - `mowgli.webp` : le vrai Mowgli ; `mowgli-bebe-*.webp`, `mowgli-ado-*.webp`, `mowgli-grand-*.webp` : Mowgli bébé, ado et aujourd'hui (photos déjà recadrées ; ne pas remettre les photos d'origine).
 
+## Langues
+
+La page est en français et en anglais (boutons FR · EN en haut). Elle choisit seule sa langue : `?lang=fr` ou `?lang=en` dans l'adresse, sinon le dernier choix (`kiboo.zemowg.lang`), sinon la langue de Kiboo (`kiboo.lang`, quand elle est sur le même site), sinon celle du navigateur. Le texte français est dans le HTML ; la traduction anglaise est dans l'objet `EN` du script (une clé par élément marqué `data-t` ou `data-t-alt`). La voix et l'aboiement suivent la langue.
+
 ## Utiliser ZeMowg dans un projet
 
 Copier tout le dossier dans le projet, sous le nom `zemowg/`, sans changer les noms de fichiers, puis ajouter un bouton « ZeMowg » qui ouvre `zemowg/index.html`.
