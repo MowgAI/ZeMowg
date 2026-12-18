@@ -1,0 +1,162 @@
+<meta charset="utf-8">
+<title>Deck Kiboo adapté</title>
+<meta name="claude:search" content="Maquette d'un jeu de 40 cartes pour enfants, dans le style de Kiboo, adapté aux familles musulmanes. On voit les quatre familles (animaux, dinosaures, robots, métiers), les cartes gardées et celles à remplacer, et on choisit parmi des propositions de remplacement. Cartes colorées en bleu, vert, rouge et jaune sur un fond violet de tapis de jeu.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#f4f0fa,#1c1729);--ink:light-dark(#2a2140,#f1ecfa);--soft:light-dark(#5e5478,#b9aed3);
+  --card:light-dark(#fff,#2a2340);--line:light-dark(#ddd3ee,#3e3558);--felt:#5b4a86;--ring:#7a68a8;
+  --blue:#0060fc;--green:#39d103;--red:#dd0505;--yellow:#fcd901;--ok:#1f8a4c;--warn:#c25e00;--chg:#c2185b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Fredoka","Trebuchet MS",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--felt);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem);border-bottom:10px solid var(--ring)}
+h1{font-size:clamp(32px,6vw,50px);line-height:1.05;margin:0 0 10px;font-weight:700}
+header p{max-width:62ch;margin:0 0 18px;font-size:17px;color:#ece6fa}
+.tally{display:flex;flex-wrap:wrap;gap:10px}
+.tally div{background:#fff;color:#2a2140;border-radius:14px;padding:8px 14px;font-weight:600}
+.tally b{font-size:26px;margin-right:6px}
+.hero{display:flex;gap:10px;margin:22px 0 0;flex-wrap:wrap}
+.hero img,.hero .ph{width:clamp(78px,13vw,120px)}
+h2{font-size:clamp(24px,3.5vw,32px);line-height:1.1;margin:0 0 4px}
+.fam p.lead{margin:0 0 16px;color:var(--soft);max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px}
+.slot{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.slot img,.ph{width:100%;aspect-ratio:145/220;border-radius:10px;display:block;background:#fff}
+.slot img{box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.slot.out.drawn img{opacity:1;filter:none}
+.tag{font-size:13px;font-weight:600;border-radius:999px;padding:2px 10px;align-self:flex-start}
+.keep .tag{background:light-dark(#e3f4ea,#1d3a2a);color:var(--ok)}
+.disc .tag{background:light-dark(#fdebd9,#3d2a17);color:var(--warn)}
+.out .tag{background:light-dark(#fbe2ec,#3d1a2a);color:var(--chg)}
+.name{font-weight:600;font-size:15px;line-height:1.2}
+.name small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+/* Carte à dessiner, dans le style des cartes de Kiboo */
+.ph{position:relative;border:0;container-type:inline-size;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.ph i{position:absolute;inset:9% 9% 5% 9%;border:3px solid var(--c);border-top:0;border-radius:0 0 8px 8px}
+.ph .n{position:absolute;top:2%;font:700 13cqw/1 "Fredoka",sans-serif;color:var(--c)}
+.ph .n.l{left:5%}.ph .n.r{right:5%}
+.ph .bar{position:absolute;top:6.5%;left:24%;right:24%;height:3px;background:var(--c)}
+.ph .pic{position:absolute;top:14%;left:0;right:0;height:50%;display:grid;place-items:center;font-size:44cqw}
+.ph .big{position:absolute;left:16%;right:16%;bottom:10%;height:22%;border-radius:8px;background:var(--c);color:#fff;display:grid;place-items:center;font:700 30cqw/1 "Fredoka",sans-serif}
+.ph.yellow .big{color:#fff}
+.ph .todo{position:absolute;top:63%;left:0;right:0;text-align:center;font-size:8cqw;font-weight:600;color:#8a7fa3}
+.blue{--c:var(--blue)}.green{--c:var(--green)}.red{--c:var(--red)}.yellow{--c:var(--yellow)}
+/* Propositions */
+.props{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px;margin-top:22px}
+.prop{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:start}
+.prop h3{margin:0 0 4px;font-size:18px;line-height:1.2}
+.prop p{margin:0 0 10px;font-size:15px;color:var(--soft)}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:6px 12px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opts button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.opts button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.opts .rec::after{content:" ★";color:#e0a100}
+.why{margin-top:8px;font-size:14px;color:var(--soft)}
+.notes{background:var(--card);border-top:1px solid var(--line)}
+.notes ul{margin:8px 0 0;padding-left:20px;max-width:75ch}
+.notes li{margin:0 0 8px}
+.small{font-size:13px;color:var(--soft)}
+@media(max-width:600px){.grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.slot .tag{font-size:11px;padding:1px 6px}.name{font-size:13px}.name small{font-size:11px}.prop{grid-template-columns:64px minmax(0,1fr)}.prop img{width:64px!important}.hero img,.hero .ph{width:calc((100% - 40px)/5)}}
+</style>
+
+<header class="band">
+  <div class="wrap">
+    <h1>Un deck Kiboo adapté</h1>
+    <p>Maquette d'un nouveau jeu de 40 cartes, à part de Kiboo et de Kiboom. Même dessin, mêmes couleurs, un maximum de cartes gardées, sans ce qui pose problème aux familles musulmanes.</p>
+    <div class="tally" id="tally"></div>
+    <div class="hero" id="hero"></div>
+  </div>
+</header>
+
+<main id="fams"></main>
+
+<section class="band notes">
+  <div class="wrap">
+    <h2>À vérifier aussi</h2>
+    <ul>
+      <li><strong>Les textes</strong> : les présentations et la parade des cartes remplacées sont à réécrire. Pour la fée, plusieurs phrases parlent de magie (« Abracadabra, une carte magique », « Féeline la Maléfique » dans les modes de la parade).</li>
+      <li><strong>Un foulard</strong> pour la maîtresse et l'informaticienne, pour que les petites filles qui le portent ou voient leur maman le porter se reconnaissent. Les autres héroïnes restent comme dans Kiboo.</li>
+      <li><strong>Faire relire</strong> ce deck par deux ou trois familles concernées avant de dessiner les nouvelles cartes : les sensibilités varient d'une famille à l'autre.</li>
+      <li><strong>Dinosaures et robots</strong> : gardés tels quels, comme tu le pensais. Je n'y ai rien vu de gênant.</li>
+    </ul>
+    <p class="small">Tes choix sur cette page sont gardés dans ce navigateur seulement.</p>
+  </div>
+</section>
+
+<script>
+{
+const FAMS = [
+  { key: "blue", title: "Animaux", lead: "On garde 7 animaux sur 10 : l'oiseau devient Galop, le cheval, le chien devient Éclair, le faucon, et le cochon devient Dune, le chameau.",
+    names: ["Gruyère", "Plume", "Pelote", "Filou", "Rosette", "Rusé", "Flocon", "Miel", "Bambou", "Carotte"],
+    what: ["la souris", "l'oiseau", "le chat", "le chien", "le cochon", "le renard", "le léopard des neiges", "l'ours", "le panda", "le lapin"],
+    change: {
+      5: { level: "out", title: "5 · Rosette, le cochon", why: "Le cochon est un animal impur dans l'islam : à remplacer pour tout le monde.",
+        opts: [["🐪", "Dune, le chameau", 1, "cards/new-blue-5.webp?v=3"], ["🐑", "Laine, l'agneau"], ["🦔", "Piquant, le hérisson"]] },
+      4: { level: "out", title: "4 · Filou, le chien", why: "Beaucoup de familles musulmanes évitent le chien à la maison (sa salive est jugée impure). Le faucon, très aimé dans le monde arabe, et le cheval, très présent dans la tradition, sont deux bons choix.",
+        opts: [["🦅", "Éclair, le faucon", 1, "cards/new-blue-4.webp?v=3"], ["🦌", "Saut, la gazelle"], ["🐢", "Lente, la tortue"]] },
+      2: { level: "out", title: "2 · Plume, l'oiseau", why: "Avec le faucon, il y aurait eu deux oiseaux. Le cheval, très présent dans la tradition, prend sa place.",
+        opts: [["🐴", "Galop, le cheval", 1, "cards/new-blue-2.webp?v=3"], ["🐦", "Garder Plume"]] },
+    } },
+  { key: "green", title: "Dinosaures", lead: "Les 10 dinosaures sont gardés tels quels.",
+    names: ["Zip", "Rosie", "Pic", "Croc", "Zéphyr", "Bleuet", "Caramel", "Braise", "Voile", "Rex"], change: {} },
+  { key: "red", title: "Robots", lead: "Les 10 robots sont gardés tels quels.",
+    names: ["Clé-Clé", "Bip", "Smiley", "Ampoule", "Clic", "Écran", "Coffre", "Cosmo", "Zoom", "Majesté"], change: {} },
+  { key: "yellow", title: "Métiers", lead: "On garde 6 métiers sur 10 : la fée devient Pixel, l'informaticienne, Lina devient Tableau, la maîtresse (toutes les deux avec un foulard), le policier devient Astrolabe, l'astronome, et le cow-boy devient Calame, le calligraphe.",
+    names: ["Martin", "Féeline", "Lasso", "Lina", "Léo", "Inès", "Sami", "Flamme", "Stella", "Fiole"],
+    what: ["le policier", "la fée", "le cow-boy", "la coiffe à plumes", "le footballeur", "la détective", "le docteur", "la pompière", "l'astronaute", "la chimiste"],
+    change: {
+      2: { level: "out", title: "2 · Féeline, la fée", why: "La magie et la sorcellerie sont mal vues dans l'islam. On la remplace par un vrai métier, joué par une fille comme la fée.",
+        opts: [["💻", "Pixel, l'informaticienne, avec un foulard", 1, "cards/new-yellow-2.webp?v=3"], ["🧁", "Praline, la pâtissière"], ["🐝", "Butine, l'apicultrice"], ["✈️", "Aile, la pilote"]] },
+      1: { level: "out", title: "1 · Martin, le policier", why: "Rien de gênant ici : on le remplace pour faire de la place à l'astronome, clin d'œil aux grands savants arabes qui observaient le ciel (à ne pas confondre avec Stella, l'astronaute, qui va dans l'espace).",
+        opts: [["🔭", "Astrolabe, l'astronome", 1, "cards/new-yellow-1.webp?v=3"], ["👮", "Garder Martin"]] },
+      3: { level: "out", title: "3 · Lasso, le cow-boy", why: "Le cow-boy vient des histoires du Far West, loin de la culture des enfants de ce deck. Le calligraphe, maître de la belle écriture arabe, est un vrai art à découvrir.",
+        opts: [["✒️", "Calame, le calligraphe", 1, "cards/new-yellow-3.webp?v=3"], ["🤠", "Garder Lasso"]] },
+      4: { level: "out", title: "4 · Lina, la coiffe à plumes", why: "Rien de religieux ici, mais ce n'est pas un métier, et ce déguisement est vu comme un cliché. Un nouveau deck est l'occasion de le changer.",
+        opts: [["📚", "Tableau, la maîtresse, avec un foulard", 1, "cards/new-yellow-4.webp?v=3"], ["🌾", "Blé, l'agricultrice"], ["🏺", "Zellige, la potière"], ["🐾", "Câline, la vétérinaire"], ["📐", "Équerre, l'architecte"], ["🥖", "Fournée, la boulangère"]] },
+    } },
+];
+
+let picks = {};
+try { picks = JSON.parse(localStorage.getItem("deck-adapte.v2")) || {}; } catch (e) { picks = {}; }
+const save = () => { try { localStorage.setItem("deck-adapte.v2", JSON.stringify(picks)); } catch (e) {} };
+
+const img = (f, v) => `cards/${f}-${v}.webp`;
+const draw = (f, v, o) => o[3] ? `<img src="${o[3]}" alt="${o[1]}">` : card(f, v, o[0]);
+const card = (f, v, emo) => `<div class="ph ${f}" role="img" aria-label="Carte ${v} à dessiner"><span class="n l">${v}</span><span class="n r">${v}</span><span class="bar"></span><i></i><span class="pic">${emo}</span><span class="todo">à dessiner</span><span class="big">${v}</span></div>`;
+const pick = (f, v) => { const c = FAMS.find(x => x.key === f).change[v]; return c.opts[picks[f + v] ?? c.opts.findIndex(o => o[2])]; };
+const drawnCount = () => FAMS.reduce((n, f) => n + Object.keys(f.change).filter(v => pick(f.key, v)[3]).length, 0);
+const kept = (opt) => opt[1].startsWith("Garder");
+
+function render() {
+  let keep = 0, change = 0;
+  document.getElementById("fams").innerHTML = FAMS.map(f => {
+    const slots = Array.from({ length: 10 }, (_, i) => {
+      const v = i + 1, c = f.change[v];
+      if (!c) { keep++; return `<div class="slot keep"><img src="${img(f.key, v)}" alt="${f.names[i]}${f.what ? ", " + f.what[i] : ""}"><span class="tag">Gardée</span><span class="name">${f.names[i]}</span></div>`; }
+      const o = pick(f.key, v);
+      if (kept(o)) { keep++; return `<div class="slot disc"><img src="${img(f.key, v)}" alt="${f.names[i]}, ${f.what[i]}"><span class="tag">Gardée (à discuter)</span><span class="name">${f.names[i]}</span></div>`; }
+      change++;
+      return `<div class="slot out${o[3] ? " drawn" : ""}">${draw(f.key, v, o)}<span class="tag">${o[3] ? "Nouvelle, dessinée" : "Nouvelle, à dessiner"}</span><span class="name">${o[1]}<small>remplace ${f.names[i]}, ${f.what[i]}</small></span></div>`;
+    }).join("");
+    const props = Object.entries(f.change).map(([v, c]) => {
+      const cur = pick(f.key, v);
+      return `<div class="prop"><img src="${img(f.key, v)}" alt="${f.names[v - 1]}, ${f.what[v - 1]}" style="width:96px;border-radius:8px">
+        <div><h3>${c.title}</h3><p>Choix retenu : ★. Autres idées :</p>
+        <div class="opts">${c.opts.map((o, k) => `<button type="button" data-f="${f.key}" data-v="${v}" data-k="${k}" class="${o[2] ? "rec" : ""}" aria-pressed="${o === cur}">${o[0]} ${o[1]}</button>`).join("")}</div>
+        <div class="why">${c.why}</div></div></div>`;
+    }).join("");
+    return `<section class="band fam"><div class="wrap"><h2>${f.title}</h2><p class="lead">${f.lead}</p><div class="grid">${slots}</div>${props ? `<div class="props">${props}</div>` : ""}</div></section>`;
+  }).join("");
+  document.getElementById("tally").innerHTML = `<div><b>${keep}</b>cartes gardées</div><div><b>${change}</b>nouvelles cartes</div><div><b>${drawnCount()}</b>déjà dessinées</div><div>★ choix retenu</div>`;
+  document.getElementById("hero").innerHTML = [["blue", 3], ["green", 10], ["red", 8]].map(([f, v]) => `<img src="${img(f, v)}" alt="">`).join("") + draw("blue", 5, pick("blue", 5)) + draw("yellow", 2, pick("yellow", 2));
+  for (const b of document.querySelectorAll(".opts button")) b.onclick = () => { picks[b.dataset.f + b.dataset.v] = +b.dataset.k; save(); render(); };
+}
+render();
+}
+</script>
